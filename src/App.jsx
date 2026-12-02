@@ -66,6 +66,7 @@ import { Spotlight } from './components/Spotlight';
 
 // WebGL Shader Background (Mobile Only — Ultra Pro Aurora/Rays)
 import AetherHero from './components/AetherHero';
+import { BookingModal } from './components/BookingModal';
 
 // --- Constants ---
 const WHATSAPP_NUMBER = "51933667414";
@@ -258,7 +259,7 @@ const PLANS_BY_LANG = {
       name: "START",
       subtitle: "Base Preconstruida / Web Express",
       price: "",
-      priceLabel: "A Consultar",
+      priceLabel: "Desde S/ 490",
       period: "🔥 Descuento especial si eliges una web del portafolio",
       waModalidad: "Adaptar página preconstruida del portafolio (con descuento especial) o Web Corporativa Start",
       features: [
@@ -275,7 +276,7 @@ const PLANS_BY_LANG = {
       name: "PRO",
       subtitle: "Web Autoadministrable / Catálogo Pro",
       price: "",
-      priceLabel: "A Cotizar",
+      priceLabel: "Desde S/ 950",
       period: "🎁 Incluye descuento especial para tu próximo desarrollo",
       waModalidad: "Plan PRO (Web Autoadministrable / Tienda o Proyecto Personalizado)",
       features: [
@@ -293,7 +294,7 @@ const PLANS_BY_LANG = {
       name: "BUSINESS",
       subtitle: "E-Commerce Pro + App PWA",
       price: "",
-      priceLabel: "A Cotizar",
+      priceLabel: "Desde S/ 1,690",
       period: "⚡ Escala comercial + Beneficio en siguientes desarrollos",
       waModalidad: "Plan BUSINESS (E-Commerce Completo + App PWA + Super Admin)",
       features: [
@@ -311,7 +312,7 @@ const PLANS_BY_LANG = {
       name: "PERSONALIZADO",
       subtitle: "Sistemas a Medida & Bases de Datos",
       price: "",
-      priceLabel: "A Medida",
+      priceLabel: "Desde S/ 2,400",
       period: "🗄️ Sistemas funcionales con Bases de Datos y Automatización",
       waModalidad: "Sistema a Medida con Base de Datos / Proyecto Nuevo desde Cero",
       features: [
@@ -411,7 +412,7 @@ const COPY = {
     heroBadge: "Código Limpio & Personalizado",
     heroTitleTop: "Paginas web profesionales",
     heroTitleBottom: "con código limpio y a medida.",
-    heroSubtitle: "Diseñamos y desarrollamos webs de alto impacto, tiendas online, apps moviles y proyectos a medida. Calidad premium, rendimiento extremo, entrega en tiempo record.",
+    heroSubtitle: "Diseñamos y desarrollamos webs de alto impacto, tiendas online, apps móviles y proyectos a medida. Calidad premium, rendimiento extremo, entrega en tiempo récord.",
     heroPrimaryCta: "Ver Portafolio",
     heroPrimaryMsg: "Quiero ver el portafolio",
     heroSecondaryCta: "Cotizar Mi Proyecto",
@@ -436,7 +437,7 @@ const COPY = {
     servicesCustomPoints: ["Dashboards empresariales con métricas en tiempo real", "APIs, webhooks y conectores entre plataformas", "Flujos automatizados que eliminan tareas manuales repetitivas"],
     processTitle: "Nuestro Proceso",
     processSubtitle: "Un flujo de trabajo probado que garantiza resultados profesionales en cada proyecto",
-    processBadge: "Como Trabajamos",
+    processBadge: "Cómo Trabajamos",
     processSteps: [
       { num: "01", title: "Descubrimiento", desc: "Analizamos tu negocio, competencia y objetivos para crear una estrategia digital personalizada que maximice tus resultados." },
       { num: "02", title: "Diseño", desc: "Creamos wireframes y prototipos visuales de alta fidelidad. Cada pixel está pensado para convertir visitantes en clientes." },
@@ -2011,7 +2012,7 @@ const ContactSection = ({ copy, language }) => {
   };
 
   return (
-    <section id="contacto" className="py-20 md:py-28 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)' }}>
+    <section id="contacto" className="scroll-mt-20 py-20 md:py-28 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)' }}>
 
 
       <div ref={formRef} className="container mx-auto px-4 relative z-10 max-w-3xl">
@@ -3563,7 +3564,7 @@ const PortfolioSection = ({ copy, projects, language, onProjectClick }) => {
   };
 
   return (
-    <section id="portafolio" className="pt-6 pb-16 md:pt-10 md:pb-28 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)', transition: 'background-color 0.5s ease' }}>
+    <section id="portafolio" className="scroll-mt-20 pt-6 pb-16 md:pt-10 md:pb-28 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)', transition: 'background-color 0.5s ease' }}>
       {/* Background decorative elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'var(--accent-glow)' }} />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 dark:bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
@@ -3794,14 +3795,14 @@ const ServicesSection = ({ copy, language }) => {
       colorRgb: "59, 130, 246"
     },
     {
-      icon: ShoppingCart,
+      icon: Bot,
       title: copy.servicesTiendaTitle,
       points: copy.servicesTiendaPoints,
       color: "#10B981",
       colorRgb: "16, 185, 129"
     },
     {
-      icon: Smartphone,
+      icon: LayoutGrid,
       title: copy.servicesAppTitle,
       points: copy.servicesAppPoints,
       color: "#8B5CF6",
@@ -3817,7 +3818,7 @@ const ServicesSection = ({ copy, language }) => {
   ];
 
   return (
-    <section id="servicios" className="py-20 md:py-28 theme-bg relative overflow-hidden">
+    <section id="servicios" className="scroll-mt-20 py-20 md:py-28 theme-bg relative overflow-hidden">
       <div ref={sectionRef} className="container mx-auto px-4 relative z-10">
         <SectionTitle title={copy.servicesTitle} subtitle={copy.servicesSubtitle} badge={copy.servicesBadge} />
 
@@ -4817,8 +4818,12 @@ const AdvancedWidget = ({ language, widgetCopy, isOpen, setIsOpen, isAiOpen, set
   useEffect(() => {
     const dismissed = sessionStorage.getItem('fp_tooltip_dismissed');
     if (!dismissed) {
-      const timer = setTimeout(() => setShowTooltip(true), 4000);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => setShowTooltip(true), 3000);
+      const autoHide = setTimeout(() => setShowTooltip(false), 8500);
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(autoHide);
+      };
     }
   }, []);
 
@@ -6842,7 +6847,7 @@ export default function App() {
       <TestimonialCarousel testimonials={testimonials} copy={copy} />
 
       {/* PRICING - Updated with 3 Development Modalities + 4 Custom Quote Plans via WhatsApp */}
-      <section id="planes" className="py-24 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)' }}>
+      <section id="planes" className="scroll-mt-20 py-24 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)' }}>
         <div className="container mx-auto px-4">
           <SectionTitle title={copy.pricingTitle} subtitle={copy.pricingSubtitle} />
 
@@ -7395,10 +7400,10 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Calendly In-App Modal (Keeps user on site, zero lag, native mobile UX) */}
+      {/* Propio Sistema de Agendamiento Meet + BD + Correo */}
       <AnimatePresence>
         {isCalendlyOpen && (
-          <CalendlyModal
+          <BookingModal
             isOpen={isCalendlyOpen}
             onClose={() => setIsCalendlyOpen(false)}
             language={language}
