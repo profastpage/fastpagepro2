@@ -77,7 +77,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, lan
 
     const webhookUrl =
       (import.meta.env.VITE_LEADS_WEBHOOK_URL as string | undefined) ||
-      'https://script.google.com/macros/s/AKfycbxvpt5xz3uakkbN5P_VocgmSgwwaehj2td2lRAk-C3t9MQiY2JGDH7mhvFmEVhY4GE9/exec';
+      'https://script.google.com/macros/s/AKfycbzCZQOqYUtPh9yhksNlzzok4Uc5oSzX_ajWpOhXF6XuT6XCeaP4PiB6IdDn5rybBAUFPA/exec';
     const slotKey = `${selectedDate}|${selectedTime}`;
 
     try {

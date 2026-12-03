@@ -75,11 +75,15 @@ function doPost(e) {
       '</div>';
 
     MailApp.sendEmail({ to: data.email, subject: subject, htmlBody: htmlBody });
-    MailApp.sendEmail({
-      to: Session.getActiveUser().getEmail(),
-      subject: '📅 Nueva Cita Agendada: ' + data.name + ' (' + data.date + ' ' + data.time + ')',
-      htmlBody: htmlBody + '<p><strong>WhatsApp cliente:</strong> ' + data.whatsapp + ' | <strong>Email:</strong> ' + data.email + '</p>'
-    });
+
+    var adminEmail = Session.getEffectiveUser().getEmail() || 'profastpage@gmail.com';
+    if (adminEmail) {
+      MailApp.sendEmail({
+        to: adminEmail,
+        subject: '📅 Nueva Cita Agendada: ' + data.name + ' (' + data.date + ' ' + data.time + ')',
+        htmlBody: htmlBody + '<p><strong>WhatsApp cliente:</strong> ' + data.whatsapp + ' | <strong>Email:</strong> ' + data.email + '</p>'
+      });
+    }
 
     return jsonResponse({ ok: true, meetLink: meetLink });
   } catch (err) {
