@@ -924,8 +924,15 @@ section {
   transition: transform 0.2s ease-out;
 }
 
-/* Premium gradient text */
+/* Premium gradient text — High contrast in Light Mode, glowing gold in Dark Mode */
 .text-gradient-gold {
+  background: linear-gradient(135deg, #92400E 0%, #D97706 50%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .text-gradient-gold {
   background: linear-gradient(135deg, #FFD700 0%, #FFA500 40%, #FFD700 70%, #FFF8DC 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
