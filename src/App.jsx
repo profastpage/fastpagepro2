@@ -207,14 +207,15 @@ const NAV_ITEMS = [
 ];
 
 const LATIN_AVATARS = [
-  "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=160",
   "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/712521/pexels-photo-712521.jpeg?auto=compress&cs=tinysrgb&w=160",
-  "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=160"
+  "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=160",
+  "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=160"
 ];
 
 import {
@@ -230,26 +231,152 @@ import {
 
 const TESTIMONIALS_BY_LANG = {
   es: [
-    { name: "Carlos Mendoza", hotel: "Vuelo 78 Hotel", location: "Tarapoto, Perú", stars: 5, text: "Desde que implementaron el sistema de reservas por WhatsApp, nuestras reservas mensuales pasaron de 15 a 42. La respuesta automatizada del hotel nos permite atender consultas a cualquier hora sin personal adicional. El mejor impacto que hemos tenido." },
-    { name: "Andrea Castillo", hotel: "CMC LATAM", location: "Perú", stars: 5, text: "Necesitábamos una web que reflejara la calidad de nuestros proyectos de arquitectura costera. El resultado fue una plataforma bilingüe con modo claro/oscuro, galería de proyectos y WhatsApp integrado. Nuestros clientes internacionales quedan impresionados desde el primer contacto." },
-    { name: "Jhon Quispe", hotel: "Jhon & Asociados", location: "Lima, Perú", stars: 5, text: "Como estudio contable necesitábamos una web profesional que transmitiera confianza. El resultado fue una plataforma de 5 subpáginas con preloader temático, WhatsApp dinámico que dirige las consultas al servicio correcto automáticamente, y un diseño corporativo que nuestros clientes valoran mucho." },
-    { name: "María Torres", hotel: "E-commerce Builder Pro", location: "Remoto, Global", stars: 5, text: "Como emprendedora, necesitaba lanzar mi tienda online sin complicaciones. La plataforma multi-tenant me permitió tener mi catálogo virtual funcionando en menos de una semana. El panel de administración es intuitivo y el soporte técnico excelente." },
-    { name: "Roberto Sánchez", hotel: "Atlas", location: "Lima, Perú", stars: 5, text: "El asistente de IA que desarrollaron analiza mi negocio en tiempo real y me sugiere estrategias de crecimiento semanales. Ha sido como tener un consultor estratégico disponible 24/7. Las recomendaciones son precisas y accionables." },
-    { name: "Ana García", hotel: "Cotizador Pro", location: "Remoto, Global", stars: 5, text: "El SaaS multi-tenant que construyeron nos ahorró decenas de horas semanales en la generación de cotizaciones. La automatización de plantillas, el sistema de créditos y la autenticación Google funcionan de manera impecable." },
-    { name: "Jorge Luis", hotel: "La Casona Gourmet", location: "Lima, Perú", stars: 5, text: "La integración del menú visual interactivo y el sistema de pedidos por WhatsApp transformó nuestro restaurante. Los clientes ahora hacen pedidos en menos de 2 minutos sin llamar por teléfono. Nuestro volumen de pedidos aumentó un 95%." },
-    { name: "Lucía Ramírez", hotel: "Moda Digital Pro", location: "Lima, Perú", stars: 5, text: "Necesitábamos una web premium para nuestro catálogo de plotters textiles. El video Hero profesional y el modo claro/oscuro le dieron un nivel de presentación que no esperábamos. Nuestros clientes corporativos quedan impresionados desde el primer clic." },
-    { name: "Diego Fernández", hotel: "Urban Style", location: "Lima, Perú", stars: 5, text: "La tienda online que desarrollaron tiene todo lo que necesitábamos: carrito de compras, favoritos, panel de admin y panel de clientes con notificaciones push en tiempo real. La gestión de inventario es automática y las ventas crecen mes a mes." }
+    {
+      name: "Carlos Mendoza",
+      hotel: "Vuelo 78 Hotel",
+      location: "Tarapoto, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Antes perdíamos muchas consultas por responder tarde. Con la web y el botón directo a WhatsApp con fechas listas, pasamos de 15 a 42 reservas al mes y los huéspedes llegan con todo mucho más claro."
+    },
+    {
+      name: "Andrea Castillo",
+      hotel: "CMC LATAM Arquitectura",
+      location: "Lima / Asia, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Queríamos que nuestra web se vea al nivel de los proyectos de playa que construimos. Quedó ordenada, bilingüe para clientes de afuera y con una galería rápida donde nos contactan directo por cotización."
+    },
+    {
+      name: "Jhon Quispe",
+      hotel: "Jhon & Asociados",
+      location: "Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Como estudio contable necesitábamos inspirar seriedad desde el primer vistazo. Ahora cada cliente entra al servicio que busca y nos escribe por WhatsApp ya filtrando si necesita contabilidad mensual o asesoría tributaria."
+    },
+    {
+      name: "Lucía Ramírez",
+      hotel: "Moda Digital Pro",
+      location: "Gamarra, Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Vendemos maquinaria textil y los clientes siempre piden ver detalles antes de venir al taller. La web con el video de entrada y el catálogo ordenado nos ayudó a cerrar citas más serias desde el celular."
+    },
+    {
+      name: "Diego Paredes",
+      hotel: "Editorial Horizonte",
+      location: "Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Tenía miedo de que administrar una tienda de libros fuera complicado, pero nos dejaron el catálogo limpio y fácil de actualizar. Ahora los pedidos llegan ordenados al WhatsApp y vendemos sin depender solo del local."
+    },
+    {
+      name: "María Elena Torres",
+      hotel: "Nueva Vida Centro Médico",
+      location: "SJL, Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Los pacientes antes llamaban solo para preguntar horarios o especialidades. Desde que estrenamos la página, ya ven los servicios claros, ubican la sede en el mapa y agendan su cita en un par de mensajes."
+    },
+    {
+      name: "Jorge Huamán",
+      hotel: "Intiquilla Adventures",
+      location: "Cusco, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "En turismo el viajero compara rápido y si la página demora en cargar se va con otra agencia. Nuestra web ahora carga al instante en inglés y español y nos escriben directo para reservar tours a Cusco."
+    },
+    {
+      name: "Roberto Salazar",
+      hotel: "Sertrade Proyectos",
+      location: "Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Atendemos empresas industriales y necesitábamos una carta de presentación sólida para licitaciones y clientes grandes. La página cumplió tal cual lo pedimos, clara, directa y entregada a tiempo."
+    },
+    {
+      name: "Valeria Chávez",
+      hotel: "Maia Store",
+      location: "Lima, Perú",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Nuestras clientas compran desde Instagram en el celular y necesitábamos que la tienda se vea bonita y cargue sin trabarse. El carrito y los pedidos por WhatsApp nos facilitaron el día a día."
+    }
   ],
   en: [
-    { name: "Carlos Mendoza", hotel: "Vuelo 78 Hotel", location: "Tarapoto, Peru", stars: 5, text: "Since they implemented the WhatsApp booking system, our monthly reservations went from 15 to 42. The hotel's automated response lets us handle inquiries 24/7 without extra staff. The best impact we've ever had." },
-    { name: "Andrea Castillo", hotel: "CMC LATAM", location: "Peru", stars: 5, text: "We needed a website that reflected the quality of our coastal architecture projects. The result was a bilingual platform with dark/light mode, project gallery and integrated WhatsApp. Our international clients are impressed from the very first contact." },
-    { name: "Jhon Quispe", hotel: "Jhon & Asociados", location: "Lima, Peru", stars: 5, text: "As an accounting firm we needed a professional website that conveyed trust. The result was a 5-page platform with a themed preloader, dynamic WhatsApp that automatically routes consultations to the right service, and a corporate design our clients truly value." },
-    { name: "Maria Torres", hotel: "E-commerce Builder Pro", location: "Remote, Global", stars: 5, text: "As an entrepreneur, I needed to launch my online store without complications. The multi-tenant platform let me have my virtual catalog running in less than a week. The admin panel is intuitive and the tech support is excellent." },
-    { name: "Roberto Sanchez", hotel: "Atlas", location: "Lima, Peru", stars: 5, text: "The AI assistant they developed analyzes my business in real time and suggests weekly growth strategies. It's been like having a strategic consultant available 24/7. The recommendations are precise and actionable." },
-    { name: "Ana Garcia", hotel: "Cotizador Pro", location: "Remote, Global", stars: 5, text: "The multi-tenant SaaS they built saves us dozens of hours every week on quote generation. Template automation, the credit system and Google authentication work flawlessly." },
-    { name: "Jorge Luis", hotel: "La Casona Gourmet", location: "Lima, Peru", stars: 5, text: "The integration of the interactive visual menu and WhatsApp ordering system transformed our restaurant. Customers now place orders in under 2 minutes without calling. Our order volume increased by 95%." },
-    { name: "Lucia Ramirez", hotel: "Moda Digital Pro", location: "Lima, Peru", stars: 5, text: "We needed a premium website for our textile plotter catalog. The professional Hero video and dark/light mode gave us a level of presentation we didn't expect. Our corporate clients are impressed from the very first click." },
-    { name: "Diego Fernandez", hotel: "Urban Style", location: "Lima, Peru", stars: 5, text: "The online store they developed has everything we needed: shopping cart, favorites, admin panel and customer dashboard with real-time push notifications. Inventory management became seamless and sales grow month after month." }
+    {
+      name: "Carlos Mendoza",
+      hotel: "Vuelo 78 Hotel",
+      location: "Tarapoto, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "We used to lose inquiries when we replied late. With the new site and direct WhatsApp booking with dates pre-filled, we went from 15 to 42 reservations a month and guests arrive with everything clear."
+    },
+    {
+      name: "Andrea Castillo",
+      hotel: "CMC LATAM Arquitectura",
+      location: "Lima / Asia, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "We wanted a website that matched the standard of our coastal architecture projects. It came out clean, bilingual for international clients, and with a fast gallery that brings quote requests right away."
+    },
+    {
+      name: "Jhon Quispe",
+      hotel: "Jhon & Asociados",
+      location: "Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "As an accounting firm we needed to build trust from the first look. Now clients find the exact service they need and message us on WhatsApp already knowing whether they need monthly accounting or tax advice."
+    },
+    {
+      name: "Lucía Ramírez",
+      hotel: "Moda Digital Pro",
+      location: "Gamarra, Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "We sell textile machinery and buyers always want specs before visiting our showroom. The hero video and clean catalog helped us book much better qualified appointments right from mobile."
+    },
+    {
+      name: "Diego Paredes",
+      hotel: "Editorial Horizonte",
+      location: "Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "I was worried managing an online bookstore would be complicated, but they left the catalog clean and easy to update. Orders now arrive organized on WhatsApp and we sell well beyond our physical store."
+    },
+    {
+      name: "María Elena Torres",
+      hotel: "Nueva Vida Centro Médico",
+      location: "SJL, Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Patients used to call just to ask for schedules or specialties. Since launching the site, they check our services, find the clinic on the map, and book their appointment in just two messages."
+    },
+    {
+      name: "Jorge Huamán",
+      hotel: "Intiquilla Adventures",
+      location: "Cusco, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "In tourism, travelers compare fast and leave if a site feels slow. Our page now loads right away in both English and Spanish, and travelers reach out directly to book their Cusco tours."
+    },
+    {
+      name: "Roberto Salazar",
+      hotel: "Sertrade Proyectos",
+      location: "Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "We work with industrial clients and needed a solid corporate presentation for tenders and B2B leads. The site matched what we asked for: straightforward, reliable, and delivered on time."
+    },
+    {
+      name: "Valeria Chávez",
+      hotel: "Maia Store",
+      location: "Lima, Peru",
+      stars: 5,
+      avatar: "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=160",
+      text: "Most of our customers shop on their phones from Instagram, so the store needed to look sharp and run smoothly. Having the cart connected to WhatsApp made daily order handling way easier."
+    }
   ]
 };
 
@@ -7181,7 +7308,7 @@ export default function App() {
             <div className="flex items-center gap-2 text-[var(--text-muted)] text-xs">
               <span>{language === "es" ? "Hecho con" : "Made with"}</span>
               <Heart size={12} className="text-red-500" />
-              <span>{language === "es" ? "y tecnología de vanguardia" : "and cutting-edge technology"}</span>
+              <span>{language === "es" ? "en Lima, Perú para negocios reales" : "in Lima, Peru for real businesses"}</span>
             </div>
           </div>
         </div>
