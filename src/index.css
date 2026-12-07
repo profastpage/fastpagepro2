@@ -206,10 +206,25 @@ body,
   }
 }
 
-/* For mobile devices (320px - 767px) */
+/* For mobile devices (320px - 767px): eliminate GPU blur/animation lag */
 @media (max-width: 767px) {
   #top {
     min-height: 100vh;
+  }
+
+  :root,
+  .dark {
+    --glass-blur: none;
+  }
+
+  .theme-card,
+  .case-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    animation: none !important;
   }
 }
 
@@ -225,7 +240,7 @@ body,
   --bg-principal: #FFFFFF;
   --bg-secondary: #F7F7F8;
   --bg-tertiary: #F0F0F2;
-  --bg-footer: #1A1A1C;
+  --bg-footer: #F4F4F6;
 
   /* Text hierarchy */
   --text-primary: #111111;
@@ -399,7 +414,7 @@ body,
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  transition: all 0.5s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .theme-grid-overlay {
@@ -506,7 +521,7 @@ body,
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  transition: all 0.5s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .case-card-image-wrapper {

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Técnica y Económica - Sistema de Efectivización | Fast Page Pro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg-card: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: #f1f5f9;
+      font-size: 13px;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .page-container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 40px 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Print settings */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 14mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+        padding-top: 15px;
+      }
+    }
+
+    /* Floating action toolbar for web view */
+    .toolbar {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: 15px auto 0 auto;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    }
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-print {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-print:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Header styling */
+    .header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .brand-logo span {
+      color: var(--accent);
+    }
+    .brand-tagline {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+    .doc-meta {
+      text-align: right;
+    }
+    .doc-code {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 6px;
+    }
+    .doc-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Meta Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: var(--bg-card);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .meta-box h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .meta-box p {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .meta-box strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Section Styles */
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      margin: 26px 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .section-title .number {
+      background: var(--primary);
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .lead-text {
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    /* Module Cards */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .module-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+    }
+    .module-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .module-card ul {
+      padding-left: 18px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .module-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Security Box & Badges */
+    .security-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 12px;
+    }
+    .security-table th {
+      background: var(--primary);
+      color: white;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+    .security-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .security-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Pricing Section */
+    .pricing-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      border-radius: 10px;
+      padding: 24px;
+      margin: 20px 0;
+      position: relative;
+    }
+    .pricing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+    .pricing-title h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pricing-title p {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    .price-tag {
+      text-align: right;
+    }
+    .price-regular {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .price-final {
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: -0.5px;
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .milestone-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .milestone-item .pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .milestone-item .amt {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 3px 0;
+    }
+    .milestone-item .desc {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* Highlight Notice Box (Scope Protection) */
+    .notice-box {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 12px;
+      color: #1e3a8a;
+    }
+    .notice-box strong {
+      color: #1d4ed8;
+      font-size: 12.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* SLA & Cloud Costs Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .info-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+    }
+    .info-panel h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-panel ul {
+      padding-left: 18px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .info-panel li {
+      margin-bottom: 4px;
+    }
+
+    /* Signature Section */
+    .signatures-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+    .sign-box {
+      text-align: center;
+    }
+    .sign-line {
+      border-top: 1px solid #94a3b8;
+      margin-bottom: 8px;
+      padding-top: 6px;
+    }
+    .sign-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .sign-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Web Toolbar (hidden during print) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>📄 Propuesta Técnica Ejecutiva | Fast Page Pro</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">
+      🖨️ Descargar o Imprimir como PDF
+    </button>
+  </div>
+
+  <div class="page-container">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">Fast<span>Page</span>Pro</div>
+          <div class="brand-tagline">Software Engineering & Cloud Architecture</div>
+        </div>
+        <div class="doc-meta">
+          <div class="doc-code">PROPUESTA Nº FPP-COT-2026-088</div>
+          <div class="doc-date">Fecha de emisión: 19 de Octubre de 2026</div>
+          <div class="doc-date">Validez de la oferta: 15 días calendario</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Proveedor Responsable</h4>
+          <p><strong>Fast Page Pro</strong></p>
+          <p>Ing. Fabio Herrera | Software Engineer & Cloud Architect</p>
+          <p><strong>RUC:</strong> 10762026835 (Recibo por Honorarios Profesional)</p>
+          <p><strong>Web:</strong> fastpagepro.com | <strong>Email:</strong> contacto@fastpagepro.com</p>
+        </div>
+        <div class="meta-box">
+          <h4>Datos del Cliente</h4>
+          <p><strong>Solicitante:</strong> Empresa de Servicios de Efectivización de Tarjetas</p>
+          <p><strong>Proyecto:</strong> Sistema Web de Automatización, Validación Bancaria y Cierre</p>
+          <p><strong>Volumen Operativo:</strong> 60 a 90 operaciones diarias (~2,000 ops/mes)</p>
+          <p><strong>Canal de Migración:</strong> Reemplazo integral de WhatsApp por Web Segura</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- OBJETIVO -->
+    <section>
+      <h2 class="section-title"><span class="number">1</span> Objetivo General del Sistema</h2>
+      <p class="lead-text">
+        Desarrollo y puesta en producción de una plataforma web transaccional personalizada de alta seguridad y disponibilidad, diseñada para <strong>automatizar integralmente la recepción, validación algorítmica y cierre de 60 a 90 operaciones diarias</strong> de efectivización de tarjetas de crédito. El sistema reemplaza de forma definitiva a WhatsApp como canal de recepción de evidencias críticas, centralizando las auditorías y cumpliendo rigurosos estándares de seguridad y protección de datos financieros.
+      </p>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section>
+      <h2 class="section-title"><span class="number">2</span> Módulos Funcionales Incluidos en el Alcance</h2>
+      <div class="modules-grid">
+        
+        <div class="module-card">
+          <h3><span>📱</span> Módulo A: Portal de Captura y Onboarding</h3>
+          <ul>
+            <li>Portal web ultra-rápido responsivo (Mobile & Desktop) con identidad corporativa del cliente.</li>
+            <li>Formulario seguro: DNI, Nombre Completo, Celular, Monto solicitado, Banco Destino (6 bancos principales) y N° Cuenta / CCI.</li>
+            <li>Recepción guiada de <strong>5 evidencias documentales</strong>: DNI Anverso, DNI Reverso, Selfie de validación sosteniendo DNI, Foto frontal de Tarjeta, Voucher de Abono y Voucher de Retorno.</li>
+            <li>Pre-validación en navegador para evitar subidas erróneas o corruptas.</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <h3><span>⚡</span> Módulo B: Motor de Validación & OCR Bancario</h3>
+          <ul>
+            <li>Motor de reglas condicionales programado para los <strong>6 bancos del mercado</strong> (reglas diferenciadas según tipo: Lima, Provincia y clientes VIP).</li>
+            <li><strong>Módulo OCR Inteligente:</strong> Extracción automática de Código de Operación, Fecha, Hora y Monto desde vouchers fotográficos.</li>
+            <li>Máquina de estados estricta y auditable: <span class="badge badge-accent">Nuevo</span> → <span class="badge badge-accent">En Validación</span> → <span class="badge badge-danger">Observado</span> → <span class="badge badge-success">Validado</span> → <span class="badge badge-success">Cerrado</span>.</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <h3><span>🛡️</span> Módulo C: Panel de Monitoreo & Supervisión</h3>
+          <ul>
+            <li>Sistema de autenticación y control de acceso basado en roles: <strong>Operador</strong> y <strong>Supervisión</strong>.</li>
+            <li>Dashboard en tiempo real con KPIs por día, banco receptor, montos acumulados y estados de trámite.</li>
+            <li>Consola de acciones rápidas: Validar operación, Observar con motivo documentado y consulta de timeline histórico por cliente.</li>
+            <li>Trazabilidad completa: registro inmutable de qué usuario ejecutó cada cambio de estado.</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <h3><span>📄</span> Módulo D: Módulo de Cierre & Facturación</h3>
+          <ul>
+            <li>Generador de archivos planos <strong>.TXT normalizados</strong>, estructurados según especificación para importación directa en el sistema de boletas / facturación electrónica del cliente.</li>
+            <li>Conciliación de cierre diario con reporte sumario descargable en Excel/CSV.</li>
+            <li>Cierre contable seguro con bloqueo automático de edición para operaciones liquidadas.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE BREAK FOR PRINTING -->
+    <div class="page-break"></div>
+
+    <!-- SEGURIDAD Y CUMPLIMIENTO ESTRICTO -->
+    <section>
+      <h2 class="section-title"><span class="number">3</span> Seguridad de Datos, Archivos y Políticas Estrictas</h2>
+      <p class="lead-text">
+        El sistema se diseñará bajo la directriz de seguridad estricta solicitada, mitigando riesgos de fugas de información sensible y alineándose a las mejores prácticas de la industria:
+      </p>
+
+      <table class="security-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">Directriz de Seguridad</th>
+            <th style="width: 42%;">Especificación Técnica Implementada</th>
+            <th style="width: 30%;">Cumplimiento & Garantía</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Protección de Tarjetas (Data Prohibida vs Permitida)</strong></td>
+            <td>
+              • <strong>PROHIBICIÓN ESTRICTA:</strong> Rechazo y bloqueo automático ante detección de CVV/CVC, PIN o fecha de vencimiento.<br>
+              • <strong>MÁSCARA AUTOMÁTICA SERVER-SIDE:</strong> Si la foto de la tarjeta expone los primeros 12 dígitos, el sistema aplica desenfoque irreversible (blur criptográfico) antes de persistir el archivo. Solo se almacenan Nombre, Banco y últimos 4 dígitos.<br>
+              • Evidencia explícita y comentada en código fuente.
+            </td>
+            <td><span class="badge badge-success">Garantizado en Código</span><br><small style="color:var(--text-muted)">Algoritmo de enmascaramiento con logs de proceso.</small></td>
+          </tr>
+          <tr>
+            <td><strong>Ciclo de Retención y Purga Automatizada</strong></td>
+            <td>
+              • <strong>Fotos de Tarjeta:</strong> Eliminación física irreversible a los <strong>90 días</strong> post-cierre. Solo se conserva en base de datos los últimos 4 dígitos en texto.<br>
+              • <strong>DNI y Selfies:</strong> Eliminación automática a los <strong>180 días</strong>. Solo se conserva el hash criptográfico SHA-256 de verificación.<br>
+              • <strong>Vouchers:</strong> Retención activa 2 años, luego migración a almacenamiento frío (Cold Storage).<br>
+              • <strong>Tabla de Auditoría de Purgas:</strong> Registro inmutable con fecha, ID de operación y proceso ejecutor.
+            </td>
+            <td><span class="badge badge-success">Daemon Cron Diario</span><br><small style="color:var(--text-muted)">Logs de auditoría forense verificables.</small></td>
+          </tr>
+          <tr>
+            <td><strong>Privacidad & Acceso a Evidencias</strong></td>
+            <td>
+              • Los archivos <strong>NO poseen links públicos</strong> (Zero Public Bucket).<br>
+              • URLs de descarga firmadas y pre-autenticadas con expiración máxima estricta de <strong>15 minutos</strong>.<br>
+              • Autenticación de doble factor <strong>(2FA / TOTP)</strong> obligatoria para roles de Supervisión.<br>
+              • Registro detallado de auditoría: quién descargó qué evidencia, IP y timestamp exacto.
+            </td>
+            <td><span class="badge badge-accent">Pre-Signed URLs (15 min)</span><br><small style="color:var(--text-muted)">2FA obligatorio para supervisores.</small></td>
+          </tr>
+          <tr>
+            <td><strong>Continuidad, RPO / RTO y Backups</strong></td>
+            <td>
+              • Backup diario automatizado de Base de Datos y repositorio de evidencias.<br>
+              • <strong>RPO (Recovery Point Objective):</strong> Menor a 1 hora (máxima pérdida potencial ante catástrofe de nube).<br>
+              • <strong>RTO (Recovery Time Objective):</strong> Menor a 2 horas (tiempo garantizado de restauración operativa completa).<br>
+              • <strong>Entregable de Certificación:</strong> Video demostrativo y Acta Técnica de prueba de restauración verificada antes del cierre.
+            </td>
+            <td><span class="badge badge-success">RPO &lt; 1h | RTO &lt; 2h</span><br><small style="color:var(--text-muted)">Prueba de restauración en video incluida.</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- INFRAESTRUCTURA Y PROPIEDAD -->
+    <section>
+      <h2 class="section-title"><span class="number">4</span> Infraestructura en Nube & Propiedad Intelectual</h2>
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4><span>☁️</span> Infraestructura Cloud (AWS / Google Cloud)</h4>
+          <ul>
+            <li><strong>Alojamiento:</strong> Despliegue 100% en la cuenta propia de AWS o GCP del cliente (sin intermediación de cuentas de terceros).</li>
+            <li><strong>Costo mensual estimado:</strong> Aproximadamente <strong>$28.00 a $38.00 USD/mes</strong> para el volumen proyectado de 2,000 operaciones/mes (servicios serverless, S3 privado y base de datos gestionada).</li>
+            <li><strong>Soberanía total:</strong> Cero dependencia de servidores propios del desarrollador.</li>
+          </ul>
+        </div>
+
+        <div class="info-panel">
+          <h4><span>🔑</span> Propiedad del Código & Repositorio</h4>
+          <ul>
+            <li><strong>Repositorio GitHub / GitLab:</strong> Acceso como Administrador al cliente desde el <strong>Día 1</strong> del proyecto.</li>
+            <li><strong>Propiedad Intelectual:</strong> 100% de los derechos del código fuente pasan a nombre del cliente al liquidar el proyecto.</li>
+            <li><strong>Entregables técnicos:</strong> Manual de arquitectura, scripts de despliegue automatizado (IaC / Docker) y documentación de APIs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVERSIÓN Y PLAN DE PAGOS -->
+    <section>
+      <h2 class="section-title"><span class="number">5</span> Propuesta Económica & Plan de Pagos por Hitos</h2>
+      
+      <div class="pricing-box">
+        <div class="pricing-header">
+          <div class="pricing-title">
+            <h3>Desarrollo Integral & Despliegue del Sistema</h3>
+            <p>Incluye arquitectura, backend de validación, OCR, panel backoffice, seguridad PCI-DSS y pruebas</p>
+          </div>
+          <div class="price-tag">
+            <div class="price-regular">Precio regular: S/ 8,500.00 PEN</div>
+            <div class="price-final">S/ 6,000.00 PEN</div>
+          </div>
+        </div>
+
+        <div class="milestones-grid">
+          <div class="milestone-item">
+            <div class="pct">Hito 1 · Inicial (50%)</div>
+            <div class="amt">S/ 3,000.00 PEN</div>
+            <div class="desc">A la firma del contrato, setup de infraestructura Cloud en cuenta del cliente y repositorio GitHub.</div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="pct">Hito 2 · 75% Avance (25%)</div>
+            <div class="amt">S/ 1,500.00 PEN</div>
+            <div class="desc">Presentación del flujo de captura de 5 evidencias, motor OCR y validaciones bancarias en staging.</div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="pct">Hito 3 · Entrega Final (25%)</div>
+            <div class="amt">S/ 1,500.00 PEN</div>
+            <div class="desc">Pase a producción, generación de .TXT de boletas, entrega de video de restauración y acta de cierre.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLÁUSULA DE PROTECCIÓN Y HORAS ADICIONALES (SOLICITADA POR EL USUARIO) -->
+    <div class="notice-box">
+      <strong>🛡️ Cláusula de Alcance y Bolsa de Horas de Desarrollo Preferencial:</strong>
+      El alcance técnico detallado en los puntos 1, 2, 3 y 4 constituye la totalidad de las funcionalidades contratadas bajo este presupuesto. 
+      Cualquier requerimiento no previsto, módulo nuevo, integración con pasarelas o entidades bancarias no especificadas, o cambio de alcance solicitado posterior a la aprobación de esta propuesta, <strong>será canalizado y cotizado de forma ágil mediante Bolsa de Horas de Desarrollo, aplicando una tarifa preferencial exclusiva de cliente de S/ 65.00 PEN por hora</strong> (disponible también en paquetes prepagados de 10 o 20 horas con soporte continuo).
+    </div>
+
+    <!-- TIEMPOS, SLA Y GARANTÍA -->
+    <section>
+      <h2 class="section-title"><span class="number">6</span> Cronograma de Entrega, SLA & Garantía de Software</h2>
+      <div class="info-grid">
+        <div class="info-panel">
+          <h4><span>⏱️</span> Cronograma de Ejecución</h4>
+          <ul>
+            <li><strong>Tiempo de entrega:</strong> 21 días hábiles a partir de la recepción del hito inicial y accesos cloud.</li>
+            <li><strong>Metodología:</strong> Sprints semanales con demostraciones funcionales de avance.</li>
+            <li><strong>Capacitación:</strong> Sesión en vivo grabada para el equipo de Operadores y Supervisores.</li>
+          </ul>
+        </div>
+
+        <div class="info-panel">
+          <h4><span>⭐</span> SLA & Garantía Técnica</h4>
+          <ul>
+            <li><strong>Garantía de Código:</strong> 12 meses de cobertura total ante posibles bugs o errores atribuibles al desarrollo.</li>
+            <li><strong>Soporte Prioritario de Lanzamiento:</strong> 30 días calendario post-producción con tiempo de respuesta (SLA) menor a 2 horas ante incidencias críticas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRMAS Y ACEPTACIÓN -->
+    <div class="signatures-block">
+      <div class="sign-box">
+        <div class="sign-line">
+          <div class="sign-name">Ing. Fabio Herrera</div>
+          <div class="sign-role">Software Engineer & Cloud Architect<br>Fast Page Pro | RUC: 10762026835</div>
+        </div>
+      </div>
+
+      <div class="sign-box">
+        <div class="sign-line">
+          <div class="sign-name">Aceptación del Cliente</div>
+          <div class="sign-role">Firma / Representante Autorizado<br>Conformidad de Alcance e Inicio de Proyecto</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Fast Page Pro · Soluciones Web de Alto Rendimiento, Cloud Engineering y Automatización de Procesos Críticos.<br>
+      Lima, Perú · www.fastpagepro.com · contacto@fastpagepro.com
+    </footer>
+
+  </div>
+
+</body>
+</html>
