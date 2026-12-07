@@ -1,11 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { X, Calendar, Clock, Video, CheckCircle2, AlertCircle, Loader2, Mail, Phone, User, Briefcase } from 'lucide-react';
+import { X, Calendar, Clock, Video, CheckCircle2, AlertCircle, Loader2, Mail, Phone, User, Briefcase, Link2 } from 'lucide-react';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   language?: 'es' | 'en';
+  /** Slug del enlace compartible (/agendar/<slug> o ?agendar=<slug>). Vacío = botón interno. */
+  slug?: string;
 }
 
 interface BookingResponse {
@@ -37,7 +39,7 @@ const getUpcomingDays = (count: number, lang: 'es' | 'en') => {
   return days;
 };
 
-export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, language = 'es' }) => {
+export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, language = 'es', slug = '' }) => {
   const isEs = language === 'es';
   const days = useMemo(() => getUpcomingDays(6, language), [language]);
 
@@ -96,6 +98,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, lan
             whatsapp: whatsapp.trim(),
             business: business.trim() || 'Proyecto Web / IA',
             source: 'fastpagepro.com',
+            slug: slug || 'directo',
           }),
         });
         const data = (await res.json()) as BookingResponse;
@@ -140,6 +143,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, lan
               <p className="text-[11px] text-stone-400">
                 {isEs ? 'Confirmación inmediata con enlace Meet a tu correo' : 'Instant Meet link sent to your email'}
               </p>
+              {/* Etiqueta slug: identifica el enlace compartible con el que llegó el cliente */}
+              {slug && (
+                <span className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-[10px] font-bold text-yellow-400 uppercase tracking-wider">
+                  <Link2 size={10} className="shrink-0" /> Enlace: {slug}
+                </span>
+              )}
             </div>
           </div>
           <button onClick={onClose} aria-label="Cerrar" className="p-2 rounded-full text-stone-400 hover:text-white hover:bg-stone-800">

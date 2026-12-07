@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { WhatsAppButton } from '../components/WhatsAppButton';
+import WhatsAppButton from '../components/WhatsAppButton';
 
 describe('WhatsAppButton', () => {
   const defaultProps = {

@@ -77,7 +77,8 @@ const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/
 const openCalendly = () => {
   trackCtaClick('calendly_open', 'google_meet');
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('open-calendly-modal'));
+    // Slug por defecto del botón interno: el enlace queda compartible (?agendar=15min)
+    window.dispatchEvent(new CustomEvent('open-calendly-modal', { detail: '15min' }));
   }
 };
 
@@ -609,7 +610,7 @@ const COPY = {
     ],
     finalTitle: "Empieza a recibir clientes hoy",
     finalSubtitle: "Tus clientes ya están buscando. Solo necesitas el sistema correcto para convertirlos.",
-    finalCta: "Comenzar ahora →",
+    finalCta: "Comenzar ahora",
     footerRights: "© 2026 Fast Page Pro. Todos los derechos reservados por Fast Page Pro.",
     tags: ["Calidad Premium", "Sin contratos forzosos", "Soporte incluido"],
     widget: {
@@ -718,7 +719,7 @@ const COPY = {
     ],
     finalTitle: "Start getting customers today",
     finalSubtitle: "Your customers are already searching. You just need the right system to convert them.",
-    finalCta: "Get started now →",
+    finalCta: "Get started now",
     footerRights: "© 2026 Fast Page Pro. All rights reserved by Fast Page Pro.",
     tags: ["Premium Quality", "No forced contracts", "Support included"],
     widget: {
@@ -2941,7 +2942,7 @@ const GlowingMouseTrail = () => {
             });
           }
         }
-        return changed ? next : [];
+        return changed ? next : (prev.length === 0 ? prev : []);
       });
       animFrameRef.current = requestAnimationFrame(animate);
     };
@@ -3254,7 +3255,7 @@ const FeaturedPortfolioSection = ({ copy, projects, language, onViewAll, onProje
 
   return (
     <section id="portafolio" className="pt-6 pb-16 md:pt-10 md:pb-20 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)', transition: 'background-color 0.5s ease' }}>
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'var(--accent-glow)' }} />
+      <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full blur-[48px] md:blur-[150px] pointer-events-none" style={{ background: 'var(--accent-glow)' }} />
 
       <div ref={sectionRef} className="container mx-auto px-4 relative z-10">
         <SectionTitle title={copy.portfolioTitle} subtitle={copy.portfolioSubtitle} badge={copy.portfolioBadge} compact />
@@ -3693,8 +3694,8 @@ const PortfolioSection = ({ copy, projects, language, onProjectClick }) => {
   return (
     <section id="portafolio" className="scroll-mt-20 pt-6 pb-16 md:pt-10 md:pb-28 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-global)', transition: 'background-color 0.5s ease' }}>
       {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'var(--accent-glow)' }} />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 dark:bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full blur-[48px] md:blur-[150px] pointer-events-none" style={{ background: 'var(--accent-glow)' }} />
+      <div className="absolute bottom-0 left-0 w-[260px] md:w-[400px] h-[260px] md:h-[400px] bg-blue-500/5 dark:bg-blue-500/5 rounded-full blur-[48px] md:blur-[120px] pointer-events-none" />
       
       <div ref={sectionRef} className="container mx-auto px-4 relative z-10">
         <SectionTitle title={copy.portfolioTitle} subtitle={copy.portfolioSubtitle} badge={copy.portfolioBadge} compact />
@@ -5395,7 +5396,7 @@ const FullProjectCaseStudyPage = ({ project, language, onClose, onSelectProject 
         {/* Dual Responsive Mockup Showcase (Immersive Cinema Stage — No Box Bounds) */}
         <div className="relative my-8 sm:my-10 py-6 sm:py-8 overflow-hidden">
           {/* Ambient Lighting Background */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[850px] h-[320px] sm:h-[500px] bg-yellow-500/10 rounded-full blur-[120px] sm:blur-[170px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[850px] h-[320px] sm:h-[500px] bg-yellow-500/10 rounded-full blur-[50px] sm:blur-[170px] pointer-events-none" />
 
           <div className="text-center mb-8 relative z-10 px-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-stone-400 bg-white/[0.04] px-3.5 sm:px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-sm max-w-full">
@@ -5564,7 +5565,7 @@ const FullProjectCaseStudyPage = ({ project, language, onClose, onSelectProject 
         {/* Immersive Ambient Conversion Section (With Pre-built Discount & Custom Database Options) */}
         <div className="relative my-16 sm:my-24 py-12 sm:py-16 border-y border-white/10 overflow-hidden">
           {/* Ambient Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[280px] sm:h-[320px] bg-yellow-400/10 rounded-full blur-[120px] sm:blur-[140px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[280px] sm:h-[320px] bg-yellow-400/10 rounded-full blur-[50px] sm:blur-[140px] pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6 px-2">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-widest text-yellow-300 border border-yellow-400/30 bg-yellow-400/5">
@@ -5877,9 +5878,50 @@ export default function App() {
 
   // Global listener for in-app Calendly modal
   useEffect(() => {
-    const handleOpen = () => setIsCalendlyOpen(true);
+    const handleOpen = (e) => {
+      // El botón "Agendar 15 min" manda su slug por defecto: la URL queda compartible
+      const slugFromEvent = e?.detail || '';
+      if (slugFromEvent) {
+        setBookingSlug(slugFromEvent);
+        try {
+          if (!new URL(window.location.href).searchParams.has('agendar')) {
+            history.pushState(null, '', `?agendar=${encodeURIComponent(slugFromEvent)}`);
+          }
+        } catch {}
+      }
+      setIsCalendlyOpen(true);
+    };
     window.addEventListener('open-calendly-modal', handleOpen);
     return () => window.removeEventListener('open-calendly-modal', handleOpen);
+  }, []);
+
+  // Slug de agendamiento: enlaces compartibles con clientes.
+  // Formato: /agendar/<slug> (dev/local) o ?agendar=<slug> (fallback para GitHub Pages).
+  const [bookingSlug, setBookingSlug] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    try {
+      const url = new URL(window.location.href);
+      const fromQuery = url.searchParams.get('agendar') || '';
+      if (fromQuery) return decodeURIComponent(fromQuery).slice(0, 40);
+      const m = window.location.pathname.match(/^\/agendar\/([^/]+)\/?$/);
+      if (m) {
+        const slugFromPath = decodeURIComponent(m[1]).slice(0, 40);
+        // Normalizamos al formato compartible (?agendar=<slug>) para que el
+        // enlace de la barra de direcciones se pueda copiar y enviar a clientes.
+        history.replaceState(null, '', `/?agendar=${encodeURIComponent(slugFromPath)}`);
+        return slugFromPath;
+      }
+    } catch {}
+    return '';
+  });
+
+  // Auto-abrir el modal cuando se entra por un enlace con slug
+  useEffect(() => {
+    if (bookingSlug) {
+      trackCtaClick('booking_slug_open', bookingSlug);
+      setIsCalendlyOpen(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Live visitor counter — simulated realistic
@@ -6075,6 +6117,15 @@ export default function App() {
           if (title) {
             const project = portfolioProjects.find((p) => p.title === title);
             if (project) setSelectedProject(project);
+          }
+        } else if (path.startsWith('/agendar/')) {
+          // Enlace compartible de agendamiento (/agendar/<slug>)
+          setCurrentView('landing');
+          setSelectedProject(null);
+          const bookingSlugFromPath = decodeURIComponent(path.replace(/^\/agendar\//, '').replace(/\/$/, '')).slice(0, 40);
+          if (bookingSlugFromPath) {
+            setBookingSlug(bookingSlugFromPath);
+            setIsCalendlyOpen(true);
           }
         } else {
           setCurrentView('landing');
@@ -6560,7 +6611,7 @@ export default function App() {
               {language === 'es' ? 'EN' : 'ES'}
             </motion.button>
             <ThemeToggle isDark={isDarkMode} toggleTheme={toggleTheme} />
-            <motion.button onClick={() => setMobileMenu(!mobileMenu)} whileTap={{ scale: 0.9 }} className="nav-icon-btn text-white/70 hover:text-white w-9 h-9 flex items-center justify-center rounded-lg transition-colors">
+            <motion.button onClick={() => setMobileMenu(!mobileMenu)} whileTap={{ scale: 0.9 }} className="nav-icon-btn text-white/70 hover:text-white w-9 h-9 flex items-center justify-center rounded-lg transition-colors" aria-label={mobileMenu ? 'Cerrar menú' : 'Abrir menú'}>
               {mobileMenu ? <X size={20} /> : <Menu size={20} />}
             </motion.button>
           </div>
@@ -6652,7 +6703,7 @@ export default function App() {
             Replaces Spline 3D robot — was 4.5 MB of JS, now 0 MB extra.
             Pauses RAF when hero scrolled out of view (active={heroInView}). */}
         <div className="absolute inset-0 z-[1] pointer-events-none">
-          <AetherHero dprMax={isMobile ? 1.5 : 2} active={heroInView} />
+          <AetherHero dprMax={isMobile ? 0.85 : 1.75} active={heroInView} />
         </div>
 
         {/* Layer 1.5: Radial vignette for text readability (centered hero) */}
@@ -7248,7 +7299,7 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-[var(--bg-footer)] border-t border-[var(--border-subtle)] pb-20 md:pb-0">
+      <footer className="bg-[var(--bg-footer)] border-t border-[var(--border-subtle)] pb-24 md:pb-16">
         <div className="container mx-auto px-4 py-16">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             {/* Brand */}
@@ -7328,7 +7379,7 @@ export default function App() {
 
       {/* Professional Bottom Nav — mobile only */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-[100]" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
-        <div className="relative bg-black/[0.92] backdrop-blur-[20px] border-t border-white/[0.08]">
+        <div className="relative bg-black/[0.95] md:backdrop-blur-[20px] border-t border-white/[0.08]">
           {/* Subtle top glow line */}
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-yellow-400/20 to-transparent" />
 
@@ -7532,8 +7583,20 @@ export default function App() {
         {isCalendlyOpen && (
           <BookingModal
             isOpen={isCalendlyOpen}
-            onClose={() => setIsCalendlyOpen(false)}
+            onClose={() => {
+              setIsCalendlyOpen(false);
+              // Al cerrar, limpiamos ?agendar= para que un refresh no reabra el modal
+              try {
+                const url = new URL(window.location.href);
+                if (url.searchParams.has('agendar')) {
+                  url.searchParams.delete('agendar');
+                  const qs = url.searchParams.toString();
+                  history.replaceState(null, '', url.pathname + (qs ? `?${qs}` : '') + url.hash);
+                }
+              } catch {}
+            }}
             language={language}
+            slug={bookingSlug}
           />
         )}
       </AnimatePresence>

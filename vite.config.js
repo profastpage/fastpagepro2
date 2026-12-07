@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   server: {
-    port: 4000,
+    port: 1000,
     host: true
   },
   plugins: [react()],
